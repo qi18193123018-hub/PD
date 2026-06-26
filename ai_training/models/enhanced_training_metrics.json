@@ -1,0 +1,50 @@
+{
+  "trained_at": "2026-06-20T14:14:41.297960",
+  "total_samples": 151355,
+  "train_samples": 113516,
+  "feature_dim": 22,
+  "best_model": "GradientBoosting_Enhanced",
+  "best_f1": 0.8882389650640091,
+  "results": {
+    "RandomForest_Enhanced": {
+      "val_acc": 0.8766,
+      "test_acc": 0.8788,
+      "test_f1": 0.8803,
+      "test_precision": 0.8832,
+      "test_recall": 0.8788,
+      "train_time": 0.9
+    },
+    "ExtraTrees_Enhanced": {
+      "val_acc": 0.872,
+      "test_acc": 0.8755,
+      "test_f1": 0.8771,
+      "test_precision": 0.8805,
+      "test_recall": 0.8755,
+      "train_time": 0.8
+    },
+    "GradientBoosting_Enhanced": {
+      "val_acc": 0.8939,
+      "test_acc": 0.8942,
+      "test_f1": 0.8882,
+      "test_precision": 0.9014,
+      "test_recall": 0.8942,
+      "train_time": 5.1
+    },
+    "LogisticRegression_Enhanced": {
+      "val_acc": 0.8111,
+      "test_acc": 0.8097,
+      "test_f1": 0.8167,
+      "test_precision": 0.8481,
+      "test_recall": 0.8097,
+      "train_time": 0.3
+    }
+  },
+  "data_sources": [
+    "uci_phishing",
+    "uci_phiusiil",
+    "openphish_clean",
+    "phishtank_clean",
+    "github_gama_phishing_site_urls",
+    "github_majestic_million"
+  ]
+}

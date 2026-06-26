@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "shortcuts": {
+    "detect": {
+      "key": "Ctrl+Return",
+      "description": "开始检测"
+    },
+    "clear": {
+      "key": "Ctrl+L",
+      "description": "清空输入"
+    },
+    "paste": {
+      "key": "Ctrl+V",
+      "description": "粘贴URL"
+    },
+    "copy_result": {
+      "key": "Ctrl+Shift+C",
+      "description": "复制结果"
+    },
+    "export": {
+      "key": "Ctrl+E",
+      "description": "导出结果"
+    },
+    "report": {
+      "key": "Ctrl+R",
+      "description": "生成报告"
+    },
+    "settings": {
+      "key": "Ctrl+,",
+      "description": "打开设置"
+    },
+    "history": {
+      "key": "Ctrl+H",
+      "description": "查看历史"
+    },
+    "stats": {
+      "key": "Ctrl+Shift+S",
+      "description": "查看统计"
+    },
+    "batch_detect": {
+      "key": "Ctrl+B",
+      "description": "批量检测"
+    },
+    "quick_detect": {
+      "key": "Ctrl+Q",
+      "description": "快速检测"
+    },
+    "toggle_monitor": {
+      "key": "Ctrl+M",
+      "description": "切换监控"
+    },
+    "fullscreen": {
+      "key": "F11",
+      "description": "全屏模式"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Build output
+build/
+dist/
+*.spec.bak
+
+# Runtime logs and temporary output
+*.log
+logs/
+output/
+test_screenshots/
+.pytest_cache/
+
+# Local database and SQLite sidecar files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Secrets and local credentials
+config/secret.key
+config/api_keys.json
+config/*.key
+*.pem
+*.p12
+*.pfx
+.env
+
+# Large local caches and generated data
+cache/
+detection/cache/
+
+# Large training datasets and model binaries
+ai_training/data/
+ai_training/data_enhanced/
+ai_training/datasets/raw/
+ai_training/datasets/clean/
+ai_training/datasets/github_large/
+ai_training/models/**/*.safetensors
+ai_training/models/**/*.pth
+ai_training/models/**/*.pt
+ai_training/models/**/*.onnx
+ai_training/models/**/*.onnx.data
+ai_training/models/**/*.npz
+ai_training/models/**/*.pkl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

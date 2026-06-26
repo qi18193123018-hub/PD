@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing Detector</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 392px;
+        min-width: 392px;
+        max-width: 392px;
+        min-height: 100%;
+        overflow-x: hidden;
+        background: linear-gradient(145deg, #4422a8, #ff4da6);
+        color: #f7f2ff;
+        font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+
+      body {
+        padding: 10px;
+      }
+
+      .popup-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 372px;
+        min-width: 372px;
+        max-width: 372px;
+      }
+    </style>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body style="width:392px;min-width:392px;max-width:392px;">
+    <main class="popup-shell" style="width:100%;min-width:372px;">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <h1>🛡️ Phishing Detector</h1>
+          <p class="subtitle">实时钓鱼链接检测</p>
+          <p class="helper-text">桌面受管版。如果你看到旧的细长界面，请回到桌面端点击“一键引导测试”重新打开。</p>
+          <p id="helper-text" class="helper-text">
+            当前默认连接本地 API。手动检测、当前页面检测、右键检测会写入历史，被动扫描不会写入历史。
+          </p>
+        </div>
+          <div class="managed-key-card">
+            <span class="managed-key-label">API Key 状态</span>
+            <strong id="managed-key-status" class="managed-key-status">正在读取</strong>
+            <code id="managed-key-value" class="managed-key-value">暂未同步</code>
+          </div>
+        <div class="managed-key-meta">
+          <div class="managed-key-meta-row">
+            <span>有效期至</span>
+            <strong id="managed-key-expiry">未发放</strong>
+          </div>
+          <div class="managed-key-meta-row">
+            <span>剩余时间</span>
+            <strong id="managed-key-remaining">暂未申请</strong>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="refresh-managed-btn" class="ghost-btn" type="button">刷新状态</button>
+          <button id="settings-btn" class="ghost-btn" type="button">设置页</button>
+          <button id="report-btn" class="ghost-btn" type="button">举报</button>
+        </div>
+      </section>
+
+      <section class="detect-card">
+        <label class="input-label" for="url-input">待检测链接</label>
+        <textarea
+          id="url-input"
+          class="url-input"
+          rows="3"
+          placeholder="输入 URL 或粘贴链接..."
+        ></textarea>
+        <div class="detect-actions">
+          <button id="detect-btn" class="primary-btn" type="button">立即检测</button>
+          <button id="detect-current-tab-btn" class="secondary-btn" type="button">检测当前页面</button>
+        </div>
+        <p id="status-text" class="status-text" role="status" aria-live="polite">等待输入网址。</p>
+      </section>
+
+      <section id="result-card" class="result-card hidden" aria-live="polite">
+        <div class="result-header">
+          <div>
+            <p class="section-eyebrow">检测结果</p>
+            <h2 id="result-title">未检测</h2>
+          </div>
+          <span id="result-badge" class="result-badge">待检测</span>
+        </div>
+        <dl class="result-grid">
+          <div class="result-item">
+            <dt>风险等级</dt>
+            <dd id="result-risk-level">-</dd>
+          </div>
+          <div class="result-item">
+            <dt>综合得分</dt>
+            <dd id="result-score">-</dd>
+          </div>
+          <div class="result-item">
+            <dt>结果状态</dt>
+            <dd id="result-status">-</dd>
+          </div>
+          <div class="result-item">
+            <dt>检测时间</dt>
+            <dd id="result-time">-</dd>
+          </div>
+          <div class="result-item">
+            <dt>页面标题</dt>
+            <dd id="result-page-title">-</dd>
+          </div>
+          <div class="result-item">
+            <dt>检测来源</dt>
+            <dd id="result-source">-</dd>
+          </div>
+        </dl>
+        <div class="result-url-block">
+          <span class="result-url-label">URL</span>
+          <code id="result-url" class="result-url">-</code>
+        </div>
+        <div class="result-details-block">
+          <span class="result-url-label">命中详情</span>
+          <ul id="result-details" class="result-details"></ul>
+        </div>
+      </section>
+
+      <section id="page-summary-card" class="summary-card hidden" aria-live="polite">
+        <div class="summary-header">
+          <div>
+            <p class="section-eyebrow">整页摘要</p>
+            <h2>当前页面链接概况</h2>
+          </div>
+          <span class="summary-badge">实时汇总</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <dt>链接总数</dt>
+            <dd id="summary-total-links">0</dd>
+          </div>
+          <div class="summary-item">
+            <dt>已扫描</dt>
+            <dd id="summary-scanned-links">0</dd>
+          </div>
+          <div class="summary-item danger">
+            <dt>危险链接</dt>
+            <dd id="summary-danger-links">0</dd>
+          </div>
+          <div class="summary-item suspicious">
+            <dt>可疑链接</dt>
+            <dd id="summary-suspicious-links">0</dd>
+          </div>
+        </div>
+
+        <div class="summary-list-block">
+          <span class="result-url-label">最需要优先关注的链接</span>
+          <ul id="summary-top-links" class="summary-top-links"></ul>
+          <p id="summary-empty" class="empty-text">当前页面还没有发现明显的危险或可疑链接。</p>
+          <div class="summary-actions">
+            <button id="copy-risk-links-btn" class="secondary-btn" type="button">复制危险链接列表</button>
+            <button id="open-top-risk-btn" class="primary-btn" type="button">一键打开最危险链接</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-card">
+        <div class="history-header">
+          <div>
+            <p class="section-eyebrow">最近检测历史</p>
+            <h2>最近记录</h2>
+          </div>
+          <button id="clear-history-btn" class="text-btn" type="button">清除历史</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-empty" class="empty-text">还没有历史记录。</p>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

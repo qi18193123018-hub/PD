@@ -1,0 +1,41 @@
+{
+  "report_generated": "2026-05-30T14:59:55.743411",
+  "total_training_time_seconds": 33.9,
+  "ml_models": {
+    "RandomForest_Enhanced": {
+      "val_acc": 0.8766,
+      "test_acc": 0.8788,
+      "test_f1": 0.8803,
+      "test_precision": 0.8832,
+      "test_recall": 0.8788,
+      "train_time": 1.1
+    },
+    "ExtraTrees_Enhanced": {
+      "val_acc": 0.872,
+      "test_acc": 0.8755,
+      "test_f1": 0.8771,
+      "test_precision": 0.8805,
+      "test_recall": 0.8755,
+      "train_time": 0.9
+    },
+    "GradientBoosting_Enhanced": {
+      "val_acc": 0.8939,
+      "test_acc": 0.8942,
+      "test_f1": 0.8882,
+      "test_precision": 0.9014,
+      "test_recall": 0.8942,
+      "train_time": 7.3
+    },
+    "LogisticRegression_Enhanced": {
+      "val_acc": 0.8111,
+      "test_acc": 0.8097,
+      "test_f1": 0.8167,
+      "test_precision": 0.8481,
+      "test_recall": 0.8097,
+      "train_time": 0.5
+    }
+  },
+  "visual_model": null,
+  "gnn_model": null,
+  "distilbert_model": null
+}

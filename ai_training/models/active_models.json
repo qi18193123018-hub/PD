@@ -1,0 +1,5 @@
+{
+  "ai": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\phishing_detector_ml_fused.pkl",
+  "few_shot": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\few_shot\\few_shot_prototypes.npz",
+  "gnn": "\\\\?\\D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\gnn\\xd_ang_graphsage.pt"
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "openphish_feed",
+    "path": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\datasets\\clean\\openphish_feed.csv",
+    "count": 300,
+    "status": "ok"
+  },
+  {
+    "name": "phishtank_feed",
+    "path": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\datasets\\clean\\phishtank_feed.csv",
+    "count": 56073,
+    "status": "ok"
+  },
+  {
+    "name": "uci_phishing_websites",
+    "dataset_id": 327,
+    "status": "ok",
+    "path": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\datasets\\clean\\uci_phishing_websites.csv",
+    "count": 11055
+  },
+  {
+    "name": "uci_phiusiil_phishing_url",
+    "dataset_id": 967,
+    "status": "ok",
+    "path": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\datasets\\clean\\uci_phiusiil_phishing_url.csv",
+    "count": 235795
+  }
+]

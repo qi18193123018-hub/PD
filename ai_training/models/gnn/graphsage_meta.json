@@ -1,0 +1,17 @@
+{
+  "trained_at": "2026-03-13T12:44:00.945327",
+  "graph_count": 80,
+  "epochs": 8,
+  "hidden_dim": 16,
+  "model_path": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\gnn\\graphsage_weights.npz",
+  "loss_history": [
+    0.03244,
+    0.00736,
+    0.00428,
+    0.00318,
+    0.00251,
+    0.00204,
+    0.0017,
+    0.00145
+  ]
+}

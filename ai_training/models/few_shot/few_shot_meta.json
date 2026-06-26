@@ -1,0 +1,13 @@
+{
+  "labels": [
+    "高",
+    "正常"
+  ],
+  "trained_at": "2026-04-07T21:40:44.069488",
+  "sample_count": 16000,
+  "file": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\few_shot\\few_shot_prototypes.npz",
+  "loss_history": [
+    0.6111,
+    0.5342
+  ]
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing Detector 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="options-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">浏览器插件设置页</p>
+          <h1>Phishing Detector 设置中心</h1>
+          <p class="hero-copy">
+            在这里统一配置本地 API、实时扫描策略和举报地址。保存后，弹窗检测、右键检测和页面实时标记会一起生效。
+          </p>
+        </div>
+        <div class="hero-status">
+          <span class="status-chip" id="connection-chip">等待配置</span>
+          <p id="status-text" class="status-text">请先填写本地 API 地址和 API Key。</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">接口连接</p>
+            <h2>本地 API 配置</h2>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>API 地址</span>
+            <input id="api-base-url-input" type="url" placeholder="http://127.0.0.1:8787" />
+          </label>
+          <label class="field">
+            <span>API Key</span>
+            <input id="api-key-input" type="password" placeholder="输入后台管理里生成的 API Key" />
+          </label>
+          <label class="field field-full">
+            <span>举报地址（可选）</span>
+            <input id="report-url-input" type="url" placeholder="例如内部工单、邮箱入口或举报页面" />
+          </label>
+        </div>
+        <div class="managed-key-panel">
+          <span class="managed-key-panel-label">浏览器扩展 API Key</span>
+          <strong id="managed-key-status" class="managed-key-panel-status">正在读取</strong>
+          <code id="managed-key-value" class="managed-key-panel-value">暂未同步</code>
+        </div>
+        <div class="managed-key-meta">
+          <div class="managed-key-meta-row">
+            <span>有效期至</span>
+            <strong id="managed-key-expiry">未发放</strong>
+          </div>
+          <div class="managed-key-meta-row">
+            <span>剩余时间</span>
+            <strong id="managed-key-remaining">暂未申请</strong>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="test-connection-btn" class="secondary-btn" type="button">测试 API 连接</button>
+          <button id="refresh-managed-btn" class="ghost-btn" type="button">刷新桌面端状态</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">扫描策略</p>
+            <h2>页面实时检测</h2>
+          </div>
+        </div>
+        <div class="toggle-list">
+          <label class="toggle-card">
+            <input id="page-toast-input" type="checkbox" />
+            <div>
+              <strong>新页面自动弹出风险提示</strong>
+              <p>进入新网页后，在页面右上角显示一个小提示卡，直接告诉你当前页面的风险等级和得分。</p>
+            </div>
+          </label>
+          <label class="toggle-card">
+            <input id="show-safe-page-toast-input" type="checkbox" />
+            <div>
+              <strong>安全页面也显示提示</strong>
+              <p>开启后，正常网站也会显示较轻的“安全”提示；关闭后，只对可疑或危险页面弹出提示卡。</p>
+            </div>
+          </label>
+          <label class="toggle-card">
+            <input id="sensitive-monitor-input" type="checkbox" />
+            <div>
+              <strong>启用网站敏感行为监控</strong>
+              <p>监控网站是否尝试读取定位、摄像头、麦克风、剪贴板、短信验证码或 IP / 网络信息，并在页面内给出提示。</p>
+            </div>
+          </label>
+          <label class="toggle-card">
+            <input id="monitor-danger-alert-input" type="checkbox" />
+            <div>
+              <strong>高危行为弹出强提醒</strong>
+              <p>当网站尝试读取短信验证码、访问摄像头 / 麦克风等高危行为时，额外弹出醒目的小提示，不用盯着监控面板。</p>
+            </div>
+          </label>
+          <div class="monitor-subgrid" id="monitor-subgrid">
+            <label class="toggle-card toggle-card-sub">
+              <input id="monitor-geolocation-input" type="checkbox" />
+              <div>
+                <strong>监控定位信息</strong>
+                <p>监听网站读取当前位置或持续跟踪位置。</p>
+              </div>
+            </label>
+            <label class="toggle-card toggle-card-sub">
+              <input id="monitor-media-input" type="checkbox" />
+              <div>
+                <strong>监控摄像头 / 麦克风</strong>
+                <p>监听网站申请访问摄像头、麦克风等设备。</p>
+              </div>
+            </label>
+            <label class="toggle-card toggle-card-sub">
+              <input id="monitor-notification-input" type="checkbox" />
+              <div>
+                <strong>监控通知权限</strong>
+                <p>监听网站申请浏览器通知权限。</p>
+              </div>
+            </label>
+            <label class="toggle-card toggle-card-sub">
+              <input id="monitor-clipboard-input" type="checkbox" />
+              <div>
+                <strong>监控剪贴板</strong>
+                <p>监听网站读取或写入剪贴板内容。</p>
+              </div>
+            </label>
+            <label class="toggle-card toggle-card-sub">
+              <input id="monitor-sms-input" type="checkbox" />
+              <div>
+                <strong>监控短信验证码</strong>
+                <p>监听短信验证码读取、短信链接拉起等行为。</p>
+              </div>
+            </label>
+            <label class="toggle-card toggle-card-sub">
+              <input id="monitor-ip-probe-input" type="checkbox" />
+              <div>
+                <strong>监控 IP / 地理探测</strong>
+                <p>监听网站探测 IP、地理位置和网络环境。</p>
+              </div>
+            </label>
+            <label class="toggle-card toggle-card-sub">
+              <input id="monitor-webrtc-input" type="checkbox" />
+              <div>
+                <strong>监控 WebRTC 探测</strong>
+                <p>监听网站通过 WebRTC 探测局域网或公网信息。</p>
+              </div>
+            </label>
+          </div>
+          <label class="toggle-card">
+            <input id="auto-scan-input" type="checkbox" />
+            <div>
+              <strong>自动扫描页面中的链接</strong>
+              <p>页面打开后自动检查可见链接，并对可疑或危险链接做轻量标记。</p>
+            </div>
+          </label>
+          <label class="toggle-card">
+            <input id="mark-safe-links-input" type="checkbox" />
+            <div>
+              <strong>显示安全链接绿色标记</strong>
+              <p>默认关闭，避免页面过于花。开启后，安全链接也会显示绿色提示。</p>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="card guide-card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">使用提示</p>
+            <h2>推荐工作方式</h2>
+          </div>
+        </div>
+        <ol class="guide-list">
+          <li>先启动本地 API 服务，并生成一把专用 API Key。</li>
+          <li>在本页保存 API 地址和 API Key。</li>
+          <li>平时用弹窗检测单个链接，浏览网页时交给实时扫描和右键菜单辅助判断。</li>
+          <li>如果页面内容被标记影响阅读，可以关闭“显示安全链接绿色标记”或关闭对应敏感行为监控项。</li>
+        </ol>
+      </section>
+
+      <section class="footer-actions">
+        <button id="reset-btn" class="ghost-btn" type="button">恢复默认</button>
+        <button id="save-btn" class="primary-btn" type="button">保存设置</button>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-03-28T23:59:51.742550",
+  "seed": 20260327,
+  "sources": [
+    {
+      "name": "gama",
+      "url": "https://raw.githubusercontent.com/PhuyalGaurav/gama/main/backend/Datasets/phishing_site_urls.csv",
+      "train_rows": 23999,
+      "holdout_rows": 1200
+    },
+    {
+      "name": "trieuh2",
+      "url": "https://raw.githubusercontent.com/Trieuh2/ml-url-phishing-classifier/main/datasets/raw_dataset.csv",
+      "train_rows": 10627,
+      "holdout_rows": 600
+    }
+  ],
+  "paths": {
+    "primary_train": "\\\\?\\D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\data\\github_gama_train.csv",
+    "secondary_train": "\\\\?\\D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\data\\github_trieuh_train.csv",
+    "holdout": "\\\\?\\D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\data\\github_holdout.csv"
+  }
+}

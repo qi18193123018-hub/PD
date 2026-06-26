@@ -1,0 +1,59 @@
+{
+  "datasets": {
+    "primary": "\\\\?\\D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\data\\github_gama_train.csv",
+    "secondary": "\\\\?\\D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\data\\github_trieuh_train.csv",
+    "imported": ""
+  },
+  "counts": {
+    "train": 22160,
+    "validation": 5540,
+    "test": 6926,
+    "imported": 0,
+    "positive_train": 11014,
+    "positive_validation": 2754,
+    "positive_test": 3443
+  },
+  "best_model": "RandomForest",
+  "validation_models": {
+    "RandomForest": {
+      "validation": {
+        "accuracy": 0.8577617328519855,
+        "precision": 0.8587591240875913,
+        "recall": 0.8543936092955701,
+        "f1": 0.8565708045140152
+      }
+    },
+    "ExtraTrees": {
+      "validation": {
+        "accuracy": 0.8619133574007221,
+        "precision": 0.8745762711864407,
+        "recall": 0.8431372549019608,
+        "f1": 0.8585690515806988
+      }
+    },
+    "GradientBoosting": {
+      "validation": {
+        "accuracy": 0.8314079422382672,
+        "precision": 0.867231638418079,
+        "recall": 0.780319535221496,
+        "f1": 0.8214831804281345
+      }
+    },
+    "LogisticRegression": {
+      "validation": {
+        "accuracy": 0.7449458483754513,
+        "precision": 0.7774100124120811,
+        "recall": 0.6822803195352215,
+        "f1": 0.7267453103848385
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.857204735778227,
+    "precision": 0.8630177514792899,
+    "recall": 0.847226256171943,
+    "f1": 0.8550490986369632
+  },
+  "model_path": "\\\\?\\D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\phishing_detector_ml_fused.pkl",
+  "scaler_path": "\\\\?\\D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\scaler_fused.pkl"
+}

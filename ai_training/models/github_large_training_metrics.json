@@ -1,0 +1,56 @@
+{
+  "dataset": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\data\\github_large_train.csv",
+  "counts": {
+    "all_rows": 1000000,
+    "train": 774400,
+    "validation": 105600,
+    "test": 120000,
+    "positive_all": 500000,
+    "positive_train": 387200,
+    "positive_validation": 52800,
+    "positive_test": 60000
+  },
+  "feature_count": 22,
+  "best_model": "ExtraTreesSubset",
+  "validation_models": {
+    "SGDLogLoss": {
+      "validation": {
+        "accuracy": 0.8429,
+        "precision": 0.893,
+        "recall": 0.7791,
+        "f1": 0.8322
+      },
+      "fit_seconds": 4.32,
+      "fit_rows": 774400
+    },
+    "LogisticRegression": {
+      "validation": {
+        "accuracy": 0.8376,
+        "precision": 0.8674,
+        "recall": 0.797,
+        "f1": 0.8307
+      },
+      "fit_seconds": 17.8,
+      "fit_rows": 774400
+    },
+    "ExtraTreesSubset": {
+      "validation": {
+        "accuracy": 0.9595,
+        "precision": 0.9653,
+        "recall": 0.9533,
+        "f1": 0.9593
+      },
+      "fit_seconds": 15.05,
+      "fit_rows": 250000
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9589,
+    "precision": 0.964,
+    "recall": 0.9534,
+    "f1": 0.9586
+  },
+  "model_path": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\phishing_detector_ml_fused.pkl",
+  "scaler_path": "D:\\bysj\\PhishingDetector\\PhishingDetector\\ai_training\\models\\scaler_fused.pkl",
+  "elapsed_seconds": 99.17
+}
