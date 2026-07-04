@@ -3,7 +3,6 @@ jobs=1
 limit-inference-results=100
 persistent=yes
 unsafe-load-any-extension=no
-extension-pkg-whitelist=
 
 [MESSAGES CONTROL]
 disable=
