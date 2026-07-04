@@ -1,0 +1,117 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishing-detector"
+version = "1.0.0"
+description = "A comprehensive phishing link detection tool with offline rules, online intelligence, AI models, and relationship graph analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "qi18193123018-hub", email = "your-email@example.com"}
+]
+keywords = [
+    "phishing",
+    "security",
+    "URL detection",
+    "machine learning",
+    "graph neural network"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/qi18193123018-hub/PD"
+Documentation = "https://github.com/qi18193123018-hub/PD/tree/main/docs"
+"Bug Tracker" = "https://github.com/qi18193123018-hub/PD/issues"
+"Source Code" = "https://github.com/qi18193123018-hub/PD"
+
+[tool.setuptools]
+packages = ["core", "ui", "detection", "services", "ai_training", "tools"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=core --cov=detection --cov=services --cov-report=html --cov-report=term-missing"
+markers = [
+    "unit: unit tests",
+    "integration: integration tests",
+    "e2e: end-to-end tests",
+    "slow: slow running tests",
+]
+
+[tool.black]
+line-length = 120
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 120
+known_first_party = "core,ui,detection,services,ai_training,tools"
+skip_gitignore = true
+
+[tool.pylint.messages_control]
+disable = [
+    "C0330", "C0326",  # bad whitespace
+    "C0103",  # invalid name
+    "R0913",  # too many arguments
+    "R0914",  # too many local variables
+    "W0212",  # protected access
+]
+
+[tool.pylint.format]
+max-line-length = 120
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.coverage.run]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "setup.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstract",
+]
+precision = 2

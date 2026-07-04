@@ -1,0 +1,60 @@
+[MASTER]
+jobs=1
+limit-inference-results=100
+persistent=yes
+unsafe-load-any-extension=no
+extension-pkg-whitelist=
+
+[MESSAGES CONTROL]
+disable=
+    raw-checker-failed,
+    bad-inline-option-value,
+    locally-disabled,
+    file-ignored,
+    suppressed-message,
+    useless-suppression,
+    deprecated-pragma,
+    use-symbolic-message,
+    C0330, C0326, C0103,
+    R0913, R0914,
+    W0212,
+
+[REPORTS]
+output-format=colorized
+reports=no
+evaluation=10.0 - ((float(5 * error + warning + refactor + convention) / statement) * 10)
+
+[REFACTORING]
+max-locals=15
+max-branches=12
+max-statements=50
+
+[BASIC]
+bad-names=foo,bar,baz,toto,tutu,tata
+include-naming-hint=no
+function-rgx=^(?:(?P<exempt>setUp|tearDown|setUpModule|tearDownModule)|(?P<camel_case>_?[A-Z][a-zA-Z0-9]*)|(?P<snake_case>_?[a-z][a-z0-9_]*))$
+function-name-hint=^(([a-z][a-z0-9_]{2,30})|(_[a-z0-9_]*)|(__[a-z][a-z0-9_]+__))$
+variable-rgx=^[a-z][a-z0-9_]{2,30}$
+variable-name-hint=^[a-z][a-z0-9_]{2,30}$
+attr-rgx=^_{0,2}[a-z][a-z0-9_]{2,30}$
+attr-name-hint=^_{0,2}[a-z][a-z0-9_]{2,30}$
+argument-rgx=^[a-z][a-z0-9_]{2,30}$
+argument-name-hint=^[a-z][a-z0-9_]{2,30}$
+class-rgx=^_?[A-Z][a-zA-Z0-9]*$
+class-name-hint=^_?[A-Z][a-zA-Z0-9]*$
+module-rgx=^(_)?[a-z][a-z0-9_]*$
+module-name-hint=^(_)?[a-z][a-z0-9_]*$
+const-rgx=^(_)?[A-Z][A-Z0-9_]*$
+const-name-hint=^(_)?[A-Z][A-Z0-9_]*$
+inline-var-hint=^_?[a-z][a-z0-9_]*$
+good-names=i,j,k,ex,Run,_
+
+[FORMAT]
+max-line-length=120
+ignore-long-lines=^\s*(# )?(pylint:|type:ignore|noqa|pragma:)
+indent-string='    '
+indent-after-paren=4
+
+[LOGGING]
+logging-format-style=old
+logging-modules=logging
